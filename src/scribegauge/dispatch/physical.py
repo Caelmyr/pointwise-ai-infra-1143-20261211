@@ -28,7 +28,10 @@ def fold(log,name):
 
 
 def turn(task,width,offset):
-    return extent(task,width,0)
+    # The carriage gap moves the *unsealed* job's window forward by `offset`
+    # physical cells; the registered deadline is unchanged.  Sealed jobs keep the
+    # window recorded in their original receipt and never reach this call.
+    return extent(task,width,offset)
 
 
 def seal(log,name,card,state,event):

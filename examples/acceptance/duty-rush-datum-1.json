@@ -1,0 +1,9 @@
+{
+  "job": "rush",
+  "head": "datum",
+  "source": "datum-head",
+  "tick": 1,
+  "flash": "duty-shot-1",
+  "version": 1,
+  "reading": 3
+}

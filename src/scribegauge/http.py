@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from scribegauge.dispatch import CounterDesk
 from scribegauge.journal import Refusal,fields,wire
 from scribegauge.optical import Bench
-from scribegauge.release import Release
+from scribegauge.release import DutyDesk,Release
 from scribegauge.signal import Auditor
 
 
@@ -25,6 +25,7 @@ class Station(BaseHTTPRequestHandler):
         route,*args = urlsplit(self.path).path.strip('/').split('/')
         root = self.server.root
         routes = {('healthz',0):lambda:{'status':'ready'},('audit',1):lambda:Auditor(root).audit(*args),
+                  ('duty',1):lambda:DutyDesk(root).plan(*args),
                   ('station',1):lambda:CounterDesk(root).state(*args),('window',2):lambda:CounterDesk(root).window(*args),
                   ('receipt',2):lambda:CounterDesk(root).receipt(*args),('passport',1):lambda:Release(root).info(*args),
                   ('exposure',2):lambda:Bench(root).exposure(*args)}

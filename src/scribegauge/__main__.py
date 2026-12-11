@@ -8,9 +8,10 @@ from scribegauge.dispatch import CounterDesk
 from scribegauge.http import serve
 from scribegauge.journal import Refusal,read,wire
 from scribegauge.optical import Bench
-from scribegauge.release import Release
+from scribegauge.release import DutyDesk,Release
 from scribegauge.signal import Auditor
 from scribegauge.workshop import Workshop
+from scribegauge.workshop.acceptance import Acceptance
 
 
 COMMANDS = {
@@ -56,6 +57,10 @@ COMMANDS = {
     'hold-history':(CounterDesk,'hold_history','shift job'),'station-margin':(CounterDesk,'margin_at_station','shift'),
     'verify-slip':(CounterDesk,'verify_slip','shift ref'),'transport-demo':(Workshop,'transport_demo',''),
     'head-repair-demo':(Workshop,'head_repair_demo',''),'schedule-demo':(Workshop,'schedule_demo',''),
+    'duty-plan':(DutyDesk,'plan','shift'),'duty-issue':(DutyDesk,'issue_duty','shift'),
+    'duty-acceptance':(Acceptance,'duty',''),'flash-acceptance':(Acceptance,'flash',''),
+    'gap-acceptance':(Acceptance,'gap',''),'acceptance':(Acceptance,'all',''),
+    'triplets':(Auditor,'triplets','shift reel #span'),
     'bench':(Workshop,'metrics','#count'),
 }
 

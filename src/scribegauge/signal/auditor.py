@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from scribegauge.archive import Archive
 from scribegauge.journal import Refusal
-from .noise import report,segment_coverage,supported
+from .noise import report,segment_coverage,supported,triplet_report
 
 
 class Auditor:
@@ -11,6 +11,10 @@ class Auditor:
 
     def audit(self,shift):
         return report(*self.archive.recover(shift))
+
+    def triplets(self,shift,reel,span):
+        config,proof = self.archive.recover(shift)
+        return triplet_report(config,proof,reel,span)
 
     def band(self,shift,reel,span):
         data = self.audit(shift)

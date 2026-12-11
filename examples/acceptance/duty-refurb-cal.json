@@ -1,0 +1,16 @@
+{
+  "page": "duty-refurb-cal",
+  "reel": "reel-refurb",
+  "tape": "strip",
+  "source": "source-refurb",
+  "marks": [
+    {"tick": 0, "version": 1, "visible": true, "reading": 0},
+    {"tick": 1, "version": 1, "visible": true, "reading": 2},
+    {"tick": 2, "version": 1, "visible": true, "reading": 0},
+    {"tick": 3, "version": 1, "visible": true, "reading": 2},
+    {"tick": 4, "version": 1, "visible": true, "reading": 0},
+    {"tick": 5, "version": 1, "visible": true, "reading": 2},
+    {"tick": 6, "version": 1, "visible": true, "reading": 0},
+    {"tick": 7, "version": 1, "visible": true, "reading": 2}
+  ]
+}

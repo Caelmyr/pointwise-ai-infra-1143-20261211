@@ -32,11 +32,25 @@ def frames(raw):
 
 
 def extract(active,first,last):
-    if any(set(active.get(at,{}))!=set(HEADS) for at in range(first,last+1)):
-        return {'state':'missing-capture'}
-    selected = [{'tick':at,**active[at]} for at in range(first,last+1)]
+    ticks = list(range(first,last+1))
+    incomplete = [at for at in ticks if set(active.get(at,{}))!=set(HEADS)]
+    if incomplete:
+        return {'state':'missing-capture','missing':incomplete}
+    asynchronous = []
+    pairs = []
+    for at in ticks:
+        mark = active[at]
+        edge,datum = mark['edge'],mark['datum']
+        pairs.append({'tick':at,'edge_flash':edge['flash'],'datum_flash':datum['flash'],
+                      'edge_reading':edge['reading'],'datum_reading':datum['reading'],
+                      'same_flash':edge['flash']==datum['flash']})
+        if edge['flash']!=datum['flash']:
+            asynchronous.append(at)
+    if asynchronous:
+        return {'state':'flash-mismatch','ticks':asynchronous,'pairs':pairs}
+    selected = [{'tick':at,**active[at]} for at in ticks]
     offsets = [F(row['edge']['reading'])-F(row['datum']['reading']) for row in selected]
-    return {'state':'measured','offset':str(sum(offsets)/len(offsets)),'marks':selected}
+    return {'state':'measured','offset':str(sum(offsets)/len(offsets)),'marks':selected,'pairs':pairs}
 
 
 def paired_status(active,at):
