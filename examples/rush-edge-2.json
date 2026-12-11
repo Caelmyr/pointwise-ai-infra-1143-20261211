@@ -1,0 +1,9 @@
+{
+  "job": "rush",
+  "head": "edge",
+  "source": "edge-head",
+  "tick": 2,
+  "flash": "scan-2",
+  "version": 1,
+  "reading": 10
+}
